@@ -1,7 +1,6 @@
 # Auftrag für Claude Code (MT5-Sitzung): US-Mean-Reversion-EA auf dem Demokonto
 
-> **Ablage-Hinweis (03.12.2026):** So in die Sitzung eingefügt; der eingefügte Text endete
-> mitten in Abschnitt 6 (Abbruchkriterien), Abschnitt 7 „Bekannte Grenzen“ fehlte. Der EA steht
+> **Ablage-Hinweis (03.12.2026):** Vollständig eingefügt (Abschnitte 6 und 7 nachgetragen). Der EA steht
 > zusätzlich als `US_MR_EA.mq5`, die Referenzliste als `reference_trades_2025_2026.csv` in diesem Ordner.
 > Live läuft die Regel auf **cTrader Demo 5** (IC Markets, 10120859) als Python-Indikator
 > (`scripts/indikator_ctrader_us_mr.py` auf dem Server), der EA dient dem Abgleich im MT5-Strategietester.
@@ -380,5 +379,13 @@ US500,2026-11-16,7416.75,0.142,2026-11-23,7237.95,0.589,-2.41,5
 - **Nach 6 Monaten bewerten:** Trefferquote (erwartet ~68 %, bei 20 Trades ist 50–85 % normale Streuung),
   Ø Ertrag je Trade, Abweichung Live vs. gleichzeitiger Backtest-Neuberechnung mit denselben Tagen.
 - **Abbruchkriterien:** Drawdown > 20 % des eingesetzten Exposures, oder Ø Ertrag je Trade nach
+  25 Trades negativ und deutlich unter Backtest (Ø −0,2 % oder schlechter), oder systematische
+  Slippage > 1 bp je Seite.
+- **Nicht tun:** Parameter während des Tests anpassen. Erst nach Testende gemeinsam auswerten.
 
-*(Der eingefügte Text endete hier – Rest von Abschnitt 6 und Abschnitt 7 „Bekannte Grenzen“ fehlen noch.)*
+## 7. Bekannte Grenzen
+
+- Backtest-Zeitraum nur 2017–2026 (M1-Daten vorher lückenhaft); 2020 trägt überdurchschnittlich bei.
+- Zweite Hälfte 2022–2026 schwächer als 2017–2021 (Portfolio-Sharpe 0,63 vs. 1,23).
+- Swap wurde mit dem heutigen Satz für die ganze Periode angesetzt (eher vorsichtig).
+- MT5-Bars sind Bid-Kurse; nachts/zu Sitzungsbeginn kann der Spread stark schwanken.
